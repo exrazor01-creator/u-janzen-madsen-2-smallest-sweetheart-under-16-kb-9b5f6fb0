@@ -10,11 +10,11 @@ m={x.lower() for x in ws(d['message']) if len(x)>2}
 r=[]
 for h in d['history']:
  if h.startswith('user:'):
-  t=h.split(': ',1)[1]
+  t=h[6:]
   if m&{x.lower() for x in ws(t) if len(x)>2}:r+=[x for x in ns(t) if x not in r]
 q=[x for x in r if x not in ws(d['name'])]
 s=d['name']+', '+M[d['mood']]+(' '+' '.join(q) if q else '')+' tell me more about that please'
-c=[h.split(': ',1)[1] for h in d['history'] if h.startswith('companion:')]
+c=[h[11:] for h in d['history'] if h.startswith('companion:')]
 if c and [x.lower() for x in ws(s)]==[x.lower() for x in ws(c[-1])]:s+=' again'
 n=ns(d['message'])
 n=[x for i,x in enumerate(n) if x not in n[:i]]
